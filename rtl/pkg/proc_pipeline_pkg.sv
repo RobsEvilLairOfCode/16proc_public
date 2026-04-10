@@ -60,8 +60,12 @@ package proc_pipeline_pkg;
         //from register file
         logic rf_write_enable;
         logic [REGISTER_ADDR_WIDTH - 1:0] rf_write_select;
+
+        //memory ws/rs
         logic [WORD_WIDTH - 1:0] rf_data_out_1;
-        logic [WORD_WIDTH - 1:0] rt_data_out_2;
+
+        //memeory data in
+        logic [WORD_WIDTH - 1:0] rf_data_out_2;
     }proc_exe_signals;
 
     typedef struct packed{
@@ -78,7 +82,5 @@ package proc_pipeline_pkg;
         logic [REGISTER_ADDR_WIDTH - 1:0] rf_write_select;
         //For move
         logic [WORD_WIDTH - 1:0] rf_data_out_1;
-
-        logic comp_reg_ouput;
     }proc_mem_signals;
 endpackage
