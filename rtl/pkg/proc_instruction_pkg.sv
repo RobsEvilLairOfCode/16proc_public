@@ -4,8 +4,8 @@ import proc_opcode_pkg::COMP_OPCODE_WIDTH;
 package proc_instruction_pkg;
     parameter int unsigned WORD_WIDTH = 16;
     parameter int unsigned INSTRUCTION_WIDTH = 16;
-    parameter int unsigned NUM_REGSTERS = 16;
-    parameter int unsigned REGISTER_ADDR_WIDTH = $clog2(NUM_REGSTERS);
+    parameter int unsigned NUM_REGISTERS = 16;
+    parameter int unsigned REGISTER_ADDR_WIDTH = $clog2(NUM_REGISTERS);
     parameter int unsigned BRANCH_OFFSET_WIDTH = 7;
 
     typedef struct packed {

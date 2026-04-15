@@ -41,14 +41,14 @@ logic [WORD_WIDTH - 1:0] forward_table_register_value_2;
 assign data_out_1_array = '{id_input_signals.rf_data_out_1,forward_table_register_value_1};
 assign data_out_2_array = '{id_input_signals.rf_data_out_2,forward_table_register_value_2};
 
-assign alu_b_input_array = '{data_out_2_post_forward_table, id_input_signals.alu_immediate};
+assign alu_b_input_array = '{data_out_2_post_forward_table, {12'b0,id_input_signals.alu_immediate}};
 
 assign forwarding_table_input_array = '{output_signals.alu_output,  id_input_signals.rf_data_out_1};
 
 //propagation
 assign output_signals.rf_data_out_1 = id_input_signals.rf_data_out_1;
 assign output_signals.wb_selector = id_input_signals.wb_selector;
-assign output_signals.data_cache_write_mode = id_input_signals.data_cache_write_mode;
+assign output_signals.data_cache_write_enable = id_input_signals.data_cache_write_enable;
 assign output_signals.store_comparator_output = id_input_signals.store_comparator_output;
 
 
@@ -77,7 +77,7 @@ proc_mux #(
     .NUM_INPUTS(2)
 )alu_b_mux(
     .A(alu_b_input_array),
-    .sel(id_input_signals.alu_b_sel),
+    .sel(id_input_signals.alu_b_selector),
     .Y(alu_b_input)
 );
 
@@ -93,7 +93,7 @@ proc_mux #(
 //Forwards the results of alu instrucitons and move
 proc_forwarding_table #(
     .WIDTH(WORD_WIDTH),
-    .REG_ADDR_WIDTH(REGSISTER_ADDR_WIDTH),
+    .REG_ADDR_WIDTH(REGISTER_ADDR_WIDTH),
     .TABLE_DEPTH(2)
 ) forwarding_table(
     .clk(clk),
@@ -114,7 +114,7 @@ proc_alu #(
 ) alu (
     .A(data_out_1_post_forward_table),
     .B(alu_b_input),
-    .Cin(id_input_singals.alu_opcode == ALU_SUB), //Cout is only high if the operation is subtract
+    .Cin(id_input_signals.alu_opcode == ALU_SUB), //Cout is only high if the operation is subtract
     .opcode(id_input_signals.alu_opcode),
     .Y(output_signals.alu_output),
     .Cout(),
@@ -135,7 +135,7 @@ proc_comparator #(
 proc_branch_unit #(
     .WIDTH(WORD_WIDTH)
 ) branch_unit(
-    .branch_instr(id_input_singals.branch),
+    .branch_instr(id_input_signals.branch),
     .source_sel(id_input_signals.branch_source_select),
     .pc_address(id_input_signals.next_address),
     .register_address(data_out_1_post_forward_table),

@@ -22,14 +22,14 @@ module proc_id_stage(
     logic [WORD_WIDTH - 1 :0] wb_data;
 
     //Goes into the WB mux
-    assign wb_data_array = '{mem_input_signals.alu_output,   mem_input_signals.mem_output_data,  mem_input_signals.rf_data_out_1,    (WIDTH_WIDTH)'(1'b0)};
+    assign wb_data_array = '{mem_input_signals.alu_output,   mem_input_signals.mem_data_out,  mem_input_signals.rf_data_out_1,    (WORD_WIDTH)'(1'b0)};
 
     assign output_signals.next_address = if_input_signals.next_address;
 
 //modules
 
- proc_instruction_decode instruction_decoder(
-    .instruction(if_input_singals.instruction),
+ proc_instruction_decoder instruction_decoder(
+    .instruction(if_input_signals.instruction),
     .is_r_type(is_r_type),
     .is_i_type(is_i_type),
     .is_l_type(is_l_type),
@@ -46,7 +46,7 @@ module proc_id_stage(
     .alu_immediate(output_signals.alu_immediate),
     .comp_opcode(output_signals.comp_opcode),
     .branch_source_select(output_signals.branch_source_select),
-    .branch_register_id(output_signals.branch_Register_id),
+    .branch_register_id(output_signals.branch_register_id),
     .branch_offset(output_signals.branch_offset)
  );
 
@@ -83,10 +83,10 @@ module proc_id_stage(
     .clk(clk),
     .rst(rst),
     .stall(stall | service_mode),
-    .write_enable(rf_write_select),
-    .write_select(rf_write_select),
-    .read_select_1(rf_read_select_1),
-    .read_select_2(rf_read_select_2),
+    .write_enable(mem_input_signals.rf_write_enable),
+    .write_select(mem_input_signals.rf_write_select),
+    .read_select_1(output_signals.rf_read_select_1),
+    .read_select_2(output_signals.rf_read_select_2),
     .data_in(wb_data),
     .data_out_1(output_signals.rf_data_out_1),
     .data_out_2(output_signals.rf_data_out_2)

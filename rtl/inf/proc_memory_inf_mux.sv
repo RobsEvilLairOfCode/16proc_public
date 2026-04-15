@@ -10,6 +10,10 @@ module proc_memory_inf_mux(
 );
 
     always_comb begin
+        out.write_enable = 1'b0;
+        out.write_address = '0;
+        out.read_address = '0;
+        out.data_in = '0;
         in0.data_out = (WORD_WIDTH)'(1'b0);
         in1.data_out = (WORD_WIDTH)'(1'b0);
         if(sel) begin

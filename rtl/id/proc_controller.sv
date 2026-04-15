@@ -37,7 +37,7 @@ module proc_controller(
         end
     end
 
-    assign alu_second_input_selector = is_i_type;
+    assign alu_b_selector = is_i_type;
 
     assign data_cache_write_enable = is_s_type;
 

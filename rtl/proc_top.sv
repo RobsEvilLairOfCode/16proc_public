@@ -23,7 +23,7 @@ logic stall;
 
 //branch signals (ignores pipelining)
 logic pc_override_enable;
-logic [REGISTER_ADDR_WIDTH - 1:0] pc_override_address;
+logic [WORD_WIDTH - 1:0] pc_override_address;
 //The output of compare register (ignores pipelining for a forwarding effect)
 logic compare_register_output;
 
@@ -46,7 +46,7 @@ proc_if_stage if_stage(
 );
 
 proc_pipeline_register #(
-    .WIDTH(WORD_WIDTH)
+    .WIDTH($bits(proc_if_signals))
 ) if_stage_pipeline_register(
     .clk(clk),
     .rst(rst),
@@ -69,7 +69,7 @@ proc_id_stage id_stage(
 );
 
 proc_pipeline_register #(
-    .WIDTH(WORD_WIDTH)
+    .WIDTH($bits(proc_id_signals))
 ) id_stage_pipeline_register(
     .clk(clk),
     .rst(rst),
@@ -95,7 +95,7 @@ proc_exe_stage exe_stage(
 );
 
 proc_pipeline_register #(
-    .WIDTH(WORD_WIDTH)
+    .WIDTH($bits(proc_exe_signals))
 ) exe_stage_pipeline_register(
     .clk(clk),
     .rst(rst),
@@ -119,7 +119,7 @@ proc_mem_stage mem_stage(
 );
 
 proc_pipeline_register #(
-    .WIDTH(WORD_WIDTH)
+    .WIDTH($bits(proc_mem_signals))
 ) mem_stage_pipeline_register(
     .clk(clk),
     .rst(rst),

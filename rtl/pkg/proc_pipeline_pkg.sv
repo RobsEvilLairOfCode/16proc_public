@@ -10,9 +10,6 @@ package proc_pipeline_pkg;
     }proc_if_signals;//IF to ID
 
     typedef struct packed{
-        logic [WORD_WIDTH - 1:0] rf_data_out_1;
-        logic [WORD_WIDTH - 1:0] rf_data_out_2;
-
         //from controller
         logic [1:0] wb_selector;
         logic alu_b_selector;
@@ -37,10 +34,7 @@ package proc_pipeline_pkg;
         logic [REGISTER_ADDR_WIDTH - 1:0] rf_read_select_1;
         logic [REGISTER_ADDR_WIDTH - 1:0] rf_read_select_2;
         logic [WORD_WIDTH - 1:0] rf_data_out_1;
-        logic [WORD_WIDTH - 1:0] rt_data_out_2;
-
-        //For Branch, which is in the EXE stage
-        logic [WORD_WIDTH - 1:0] next_address;
+        logic [WORD_WIDTH - 1:0] rf_data_out_2;
 
         //forwarding tabl
         logic forwarding_table_write_enable;
@@ -48,7 +42,7 @@ package proc_pipeline_pkg;
     }proc_id_signals;
 
     typedef struct packed{
-        logic wb_selector;
+        logic [1:0] wb_selector;
         logic data_cache_write_enable;
 
         logic store_comparator_output;
@@ -69,7 +63,7 @@ package proc_pipeline_pkg;
     }proc_exe_signals;
 
     typedef struct packed{
-        logic wb_selector;
+        logic [1:0] wb_selector;
 
         //For R/I Type
         logic [WORD_WIDTH - 1 : 0] alu_output;
@@ -82,5 +76,6 @@ package proc_pipeline_pkg;
         logic [REGISTER_ADDR_WIDTH - 1:0] rf_write_select;
         //For move
         logic [WORD_WIDTH - 1:0] rf_data_out_1;
+        
     }proc_mem_signals;
 endpackage

@@ -58,8 +58,6 @@ module proc_instruction_decoder (
         branch_register_id = (REGISTER_ADDR_WIDTH)'(1'b0);
         branch_offset = (BRANCH_OFFSET_WIDTH)'(1'b0);
 
-        mem_write_enable = 1'b0;
-
 
         case(opcode)
             PROC_ADD: begin
