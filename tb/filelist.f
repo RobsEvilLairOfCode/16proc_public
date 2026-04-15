@@ -5,6 +5,7 @@
 
 ../rtl/inf/proc_memory_inf.sv
 
+proc_tb.sv
 ../rtl/if/proc_pc.sv
 ../rtl/exe/proc_comparator.sv
 ../rtl/exe/proc_alu.sv
