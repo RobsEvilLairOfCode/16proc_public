@@ -28,7 +28,7 @@ module proc_id_stage(
 
 //modules
 
- proc_insturction_decode instruction_decoder(
+ proc_instruction_decode instruction_decoder(
     .instruction(if_input_singals.instruction),
     .is_r_type(is_r_type),
     .is_i_type(is_i_type),

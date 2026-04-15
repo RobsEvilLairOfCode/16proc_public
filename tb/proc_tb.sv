@@ -48,43 +48,41 @@ module proc_tb;
     logic [MEMORY_WORD_WIDTH - 1:0] stored_value;
 
     // service-mode transactions drive the sender modport
-    task automatic issue_memory_write(
-        proc_memory_inf.sender mem_if,
+    task automatic issue_instruction_write(
         mem_transaction_t transaction
     );
         begin
-            mem_if.write_enable = 1'b1;
-            mem_if.write_address = transaction.address;
-            mem_if.read_address = transaction.address;
-            mem_if.data_in = transaction.data;
+            instruction_cache_inf.write_enable = 1'b1;
+            instruction_cache_inf.write_address = transaction.address;
+            instruction_cache_inf.read_address = transaction.address;
+            instruction_cache_inf.data_in = transaction.data;
             @(posedge clk);
-            mem_if.write_enable = 1'b0;
-            mem_if.data_in = '0;
+            instruction_cache_inf.write_enable = 1'b0;
+            instruction_cache_inf.data_in = '0;
         end
     endtask
 
-    task automatic issue_memory_read(
-        proc_memory_inf.sender mem_if,
+    task automatic issue_data_read(
         logic [MEMORY_ADDRESS_WIDTH - 1:0] address,
         output logic [MEMORY_WORD_WIDTH - 1:0] data
     );
         begin
-            mem_if.write_enable = 1'b0;
-            mem_if.read_address = address;
+            data_cache_inf.write_enable = 1'b0;
+            data_cache_inf.read_address = address;
             @(posedge clk);
-            data = mem_if.data_out;
+            data = data_cache_inf.data_out;
         end
     endtask
 
     task automatic run_cycles(int count);
-        for (int i = 0; i < count; i++) begin
+        for (integer i = 0; i < count; i++) begin
             @(posedge clk);
         end
     endtask
 
     task automatic load_program();
-        for (int i = 0; i < PROGRAM_LENGTH; i++) begin
-            issue_memory_write(instruction_cache_inf, program_instructions[i]);
+        for (integer i = 0; i < PROGRAM_LENGTH; i++) begin
+            issue_instruction_write(program_instructions[i]);
         end
     endtask
 
@@ -115,7 +113,7 @@ module proc_tb;
         run_cycles(120);
 
         service_mode = 1'b1;
-        issue_memory_read(data_cache_inf, STORE_ADDRESS, stored_value);
+        issue_data_read(STORE_ADDRESS, stored_value);
 
         if (stored_value !== EXPECTED_STORE_VALUE) begin
             $error("Memory sanity check failed (addr %0d = 0x%0h, expected 0x%0h)",

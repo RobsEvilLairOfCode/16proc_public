@@ -1,6 +1,6 @@
 import proc_opcode_pkg::*;
 
-module proc_comparator_unit #(
+module proc_comparator #(
     parameter int unsigned WIDTH = 16
 )(
     input logic [WIDTH - 1:0] A,

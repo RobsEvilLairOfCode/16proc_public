@@ -56,7 +56,7 @@ assign output_signals.store_comparator_output = id_input_signals.store_comparato
 proc_mux #(
     .WIDTH(WORD_WIDTH),
     .NUM_INPUTS(2)
-)alu_b_mux(
+)forward_table_data_out_1_mux(
     .A(data_out_1_array),
     .sel(forward_table_register_value_valid_1),
     .Y(data_out_1_post_forward_table)
@@ -66,7 +66,7 @@ proc_mux #(
 proc_mux #(
     .WIDTH(WORD_WIDTH),
     .NUM_INPUTS(2)
-)alu_b_mux(
+)forward_table_data_out_2_mux(
     .A(data_out_2_array),
     .sel(forward_table_register_value_valid_2),
     .Y(data_out_2_post_forward_table)

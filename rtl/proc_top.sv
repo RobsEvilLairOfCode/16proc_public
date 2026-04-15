@@ -115,7 +115,7 @@ proc_mem_stage mem_stage(
     .exe_input_signals(exe_signals_q),
     .top_module_data_cache_inf(data_cache_inf),
     .output_signals(mem_signals_d),
-    .comparator_output_register(compare_register_output)
+    .comparator_register_output(compare_register_output)
 );
 
 proc_pipeline_register #(
