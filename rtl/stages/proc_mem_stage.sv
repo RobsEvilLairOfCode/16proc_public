@@ -21,8 +21,8 @@ module proc_mem_stage(
     //connects to branch unit in exe phase
     output logic comparator_register_output
 );
-    proc_memory_inf internal_data_cache_inf;
-    proc_memory_inf data_cache_inf;
+    proc_memory_inf internal_data_cache_inf();
+    proc_memory_inf data_cache_inf();
 
     assign output_signals.wb_selector = exe_input_signals.wb_selector;
     assign output_signals.alu_output = exe_input_signals.alu_output;

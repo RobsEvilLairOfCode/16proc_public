@@ -89,10 +89,15 @@ module proc_tb;
     // clock generator
     initial begin
         clk = 1'b0;
-        forever #5 clk = ~clk;
+        forever #1 clk = ~clk;
     end
 
     initial begin
+        $dumpfile("waveform.vcd");
+        $dumpvars(0,proc_tb);
+        
+        @(posedge clk);
+
         rst = 1'b1;
         service_mode = 1'b1;
         instruction_cache_inf.write_enable = 1'b0;
@@ -125,5 +130,9 @@ module proc_tb;
         repeat (4) @(posedge clk);
         $finish;
     end
+
+    // initial begin
+        
+    // end
 
 endmodule

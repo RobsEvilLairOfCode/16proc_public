@@ -30,7 +30,7 @@ module proc_register_file #(
         .data_out(register_array_data_out)
     );
 
-    assign register_array_write_enable = (write_select != 0) ? (NUM_REGISTERS)'(write_enable) & ((NUM_REGISTERS)'(1'b1) << write_select) : (NUM_REGISTERS)'(1'b0);
+    assign register_array_write_enable = (write_select != 0) ? {NUM_REGISTERS{write_enable}} & ((NUM_REGISTERS)'(1'b1) << write_select) : (NUM_REGISTERS)'(1'b0);
 
     always_comb begin
         for(int i = 0; i < NUM_REGISTERS; i++)

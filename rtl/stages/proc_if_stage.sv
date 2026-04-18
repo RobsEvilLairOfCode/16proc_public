@@ -19,8 +19,8 @@ module proc_if_stage(
 );
 
 //connecting signals
-proc_memory_inf internal_instruction_cache_inf;
-proc_memory_inf instruction_cache_inf;
+proc_memory_inf internal_instruction_cache_inf();
+proc_memory_inf instruction_cache_inf();
 
 
 //Modules

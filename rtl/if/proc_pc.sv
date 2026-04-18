@@ -20,7 +20,7 @@ module proc_pc #(
         .clk(clk),
         .rst(rst),
         .stall(stall),
-        .write_enable(1'b0),//write enable can always be open since the only that that would stop the pc would be a stall
+        .write_enable(1'b1),//write enable can always be open since the only that that would stop the pc would be a stall
         .data_in(pc_register_input),
         .data_out(next_address)
     );

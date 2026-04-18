@@ -32,7 +32,7 @@ module proc_instruction_decoder (
 
     always_comb begin
         proc_opcode opcode;
-        opcode  = (proc_opcode)'(instruction.raw[OPCODE_WIDTH - 1:0]);
+        opcode  = (proc_opcode)'(instruction.r_type.OPCODE);
 
         //default output values to zero
         is_r_type = 1'b0;

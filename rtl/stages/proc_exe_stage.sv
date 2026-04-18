@@ -47,6 +47,10 @@ assign forwarding_table_input_array = '{output_signals.alu_output,  id_input_sig
 
 //propagation
 assign output_signals.rf_data_out_1 = id_input_signals.rf_data_out_1;
+assign output_signals.rf_data_out_2 = id_input_signals.rf_data_out_2;
+assign output_signals.rf_write_select = id_input_signals.rf_write_select;
+assign output_signals.rf_write_enable = id_input_signals.rf_write_enable;
+
 assign output_signals.wb_selector = id_input_signals.wb_selector;
 assign output_signals.data_cache_write_enable = id_input_signals.data_cache_write_enable;
 assign output_signals.store_comparator_output = id_input_signals.store_comparator_output;

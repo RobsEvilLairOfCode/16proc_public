@@ -1,0 +1,153 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Sat Apr 18 00:48:28 2026
+[*]
+[dumpfile] "/home/robert/16proc/tb/waveform.vcd"
+[dumpfile_mtime] "Sat Apr 18 00:45:56 2026"
+[dumpfile_size] 100547
+[savefile] "/home/robert/16proc/tb/sanity_tb_waveform.gtkw"
+[timestart] 19320
+[size] 1920 1081
+[pos] -1 -1
+*-11.947053 35980 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] TOP.
+[treeopen] TOP.proc_tb.
+[treeopen] TOP.proc_tb.dut.
+[treeopen] TOP.proc_tb.dut.id_stage.
+[treeopen] TOP.proc_tb.dut.id_stage.instruction_decoder.
+[treeopen] TOP.proc_tb.dut.id_stage.register_file.
+[treeopen] TOP.proc_tb.dut.if_stage.instruction_cache.
+[treeopen] TOP.proc_tb.dut.if_stage.program_counter.
+[treeopen] TOP.proc_tb.dut.mem_stage.
+[sst_width] 297
+[signals_width] 294
+[sst_expanded] 1
+[sst_vpaned_height] 672
+@28
+TOP.proc_tb.dut.if_stage.clk
+TOP.proc_tb.dut.if_stage.rst
+TOP.proc_tb.service_mode
+@200
+-
+-Register File Values
+@22
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[0][15:0]
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[1][15:0]
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[2][15:0]
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[3][15:0]
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[4][15:0]
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[5][15:0]
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[6][15:0]
+TOP.proc_tb.dut.id_stage.register_file.register_array_data_out[7][15:0]
+@200
+-
+@22
+TOP.proc_tb.dut.id_stage.wb_mux.Y[15:0]
+@28
+TOP.proc_tb.dut.id_stage.wb_mux.sel[1:0]
+TOP.proc_tb.dut.id_stage.register_file.write_enable
+@22
+TOP.proc_tb.dut.id_stage.register_file.write_select[3:0]
+@200
+-
+@22
+TOP.proc_tb.dut.id_stage.register_file.data_in[15:0]
+@28
+TOP.proc_tb.dut.id_stage.register_file.write_enable
+@22
+TOP.proc_tb.dut.id_stage.register_file.write_select[3:0]
+@23
+TOP.proc_tb.dut.id_stage.register_file.register_array_write_enable[15:0]
+@200
+-
+-ICache
+@28
+TOP.proc_tb.dut.if_stage.clk
+@22
+TOP.proc_tb.dut.if_stage.instruction_cache_inf.data_in[15:0]
+TOP.proc_tb.dut.if_stage.instruction_cache_inf.write_address[15:0]
+@28
+TOP.proc_tb.dut.if_stage.instruction_cache_inf.write_enable
+@200
+-
+@22
+TOP.proc_tb.dut.if_stage.instruction_cache_inf.data_out[15:0]
+TOP.proc_tb.dut.if_stage.instruction_cache_inf.read_address[15:0]
+@200
+-
+-PC
+@22
+TOP.proc_tb.dut.if_stage.program_counter.next_address[15:0]
+@28
+TOP.proc_tb.dut.if_stage.program_counter.clk
+@22
+TOP.proc_tb.dut.if_stage.program_counter.calculated_address[15:0]
+@28
+TOP.proc_tb.dut.if_stage.program_counter.pc_register.write_enable
+TOP.proc_tb.dut.if_stage.program_counter.pc_register.stall
+@200
+-
+-Decode
+@22
+TOP.proc_tb.dut.id_stage.instruction_decoder.instruction[15:0]
+@28
+TOP.proc_tb.dut.id_stage.instruction_decoder.is_r_type
+TOP.proc_tb.dut.id_stage.instruction_decoder.is_i_type
+TOP.proc_tb.dut.id_stage.instruction_decoder.is_b_type
+TOP.proc_tb.dut.id_stage.instruction_decoder.is_c_type
+TOP.proc_tb.dut.id_stage.instruction_decoder.is_l_type
+TOP.proc_tb.dut.id_stage.instruction_decoder.is_s_type
+TOP.proc_tb.dut.id_stage.instruction_decoder.is_m_type
+@22
+TOP.proc_tb.dut.id_stage.instruction_decoder.rf_read_select_1[3:0]
+TOP.proc_tb.dut.id_stage.instruction_decoder.rf_read_select_2[3:0]
+TOP.proc_tb.dut.id_stage.instruction_decoder.alu_immediate[3:0]
+@24
+TOP.proc_tb.dut.id_stage.instruction_decoder.alu_opcode[2:0]
+@22
+TOP.proc_tb.dut.id_stage.instruction_decoder.unnamedblk1.opcode[3:0]
+@200
+-
+-Controllre
+@28
+TOP.proc_tb.dut.id_stage.instruction_decoder.rf_write_enable
+@200
+-
+-ALU
+@22
+TOP.proc_tb.dut.exe_stage.alu.A[15:0]
+TOP.proc_tb.dut.exe_stage.alu.B[15:0]
+TOP.proc_tb.dut.exe_stage.alu.Y[15:0]
+@28
+TOP.proc_tb.dut.exe_stage.alu.opcode[2:0]
+@200
+-
+@28
+TOP.proc_tb.dut.id_stage.instruction_decoder.alu_opcode[2:0]
+@22
+TOP.proc_tb.dut.id_stage.instruction_decoder.alu_immediate[3:0]
+TOP.proc_tb.dut.id_stage.instruction_decoder.rf_read_select_1[3:0]
+TOP.proc_tb.dut.id_stage.instruction_decoder.rf_read_select_2[3:0]
+@200
+-
+-DCache
+@22
+TOP.proc_tb.dut.mem_stage.data_memory.mem_inf.data_in[15:0]
+TOP.proc_tb.dut.mem_stage.data_memory.mem_inf.write_address[15:0]
+@28
+TOP.proc_tb.dut.mem_stage.data_memory.mem_inf.write_enable
+@200
+-
+@22
+TOP.proc_tb.dut.mem_stage.data_memory.mem_inf.data_out[15:0]
+TOP.proc_tb.dut.mem_stage.data_memory.mem_inf.read_address[15:0]
+@200
+-
+-DCache Internal INF
+@22
+TOP.proc_tb.dut.mem_stage.internal_data_cache_inf.data_in[15:0]
+TOP.proc_tb.dut.mem_stage.internal_data_cache_inf.write_address[15:0]
+@28
+TOP.proc_tb.dut.mem_stage.internal_data_cache_inf.write_enable
+[pattern_trace] 1
+[pattern_trace] 0
