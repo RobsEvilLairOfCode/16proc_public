@@ -12,7 +12,7 @@ class Vproc_tb_proc_memory_inf;
 
 class Vproc_tb__Syms;
 
-class alignas(VL_CACHE_LINE_BYTES) Vproc_tb___024root final : public VerilatedModule {
+class alignas(VL_CACHE_LINE_BYTES) Vproc_tb___024root final {
   public:
     // CELLS
     Vproc_tb_proc_memory_inf* __PVT__proc_tb__DOT__instruction_cache_inf;
@@ -53,14 +53,18 @@ class alignas(VL_CACHE_LINE_BYTES) Vproc_tb___024root final : public VerilatedMo
         CData/*3:0*/ proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode;
         CData/*0:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_register_value_valid_1;
         CData/*0:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_register_value_valid_2;
+        CData/*3:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT____Vlvbound_ha82e6aaa__0;
         CData/*0:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__Cout;
         CData/*0:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__Z;
         CData/*0:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__N;
         CData/*0:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__V;
         CData/*0:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__comparator__DOT__comp_result;
         CData/*0:0*/ __VstlFirstIteration;
+        CData/*0:0*/ __VstlPhaseResult;
         CData/*0:0*/ __Vtrigprevexpr___TOP__proc_tb__DOT__clk__0;
-        CData/*0:0*/ __VactContinue;
+        CData/*0:0*/ __VactPhaseResult;
+        CData/*0:0*/ __VinactPhaseResult;
+        CData/*0:0*/ __VnbaPhaseResult;
         SData/*15:0*/ proc_tb__DOT__stored_value;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__if_stage__DOT____Vcellout__program_counter__next_address;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__if_stage__DOT__program_counter__DOT__pc_register_input;
@@ -83,21 +87,23 @@ class alignas(VL_CACHE_LINE_BYTES) Vproc_tb___024root final : public VerilatedMo
         SData/*15:0*/ proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array__DOT____Vcellout__genblk1__BRA__14__KET____DOT__register__data_out;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array__DOT____Vcellout__genblk1__BRA__15__KET____DOT__register__data_out;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_register_value_1;
+        SData/*15:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_register_value_2;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT____Vcellout__alu__Y;
+    };
+    struct {
+        SData/*15:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT____Vlvbound_h06b03a3c__0;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__B;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__comparator__DOT__A;
         SData/*15:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__comparator__DOT__B;
         IData/*31:0*/ proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out;
         VlWide<3>/*90:0*/ proc_tb__DOT__dut__DOT____Vcellout__id_stage_pipeline_register__data_out;
-    };
-    struct {
-        IData/*31:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT__unnamedblk1__DOT__i;
-        IData/*31:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT__unnamedblk2__DOT__i;
+        VlWide<3>/*89:0*/ proc_tb__DOT__dut__DOT____Vcellout__exe_stage_pipeline_register__data_out;
+        VlWide<3>/*70:0*/ proc_tb__DOT__dut__DOT____Vcellout__mem_stage_pipeline_register__data_out;
         IData/*16:0*/ proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__unnamedblk1__DOT__operation_outcome;
+        VlWide<3>/*89:0*/ proc_tb__DOT__dut__DOT__exe_stage_pipeline_register__DOT__data_in;
         IData/*31:0*/ __VactIterCount;
-        QData/*57:0*/ proc_tb__DOT__dut__DOT____Vcellout__exe_stage_pipeline_register__data_out;
-        QData/*54:0*/ proc_tb__DOT__dut__DOT____Vcellout__mem_stage_pipeline_register__data_out;
-        QData/*57:0*/ proc_tb__DOT__dut__DOT__exe_stage_pipeline_register__DOT__data_in;
+        IData/*31:0*/ __VinactIterCount;
+        IData/*31:0*/ __Vi;
         VlUnpacked<IData/*31:0*/, 7> proc_tb__DOT__program_instructions;
         VlUnpacked<SData/*15:0*/, 65536> proc_tb__DOT__dut__DOT__if_stage__DOT__instruction_cache__DOT__memory;
         VlUnpacked<SData/*15:0*/, 4> proc_tb__DOT__dut__DOT__id_stage__DOT__wb_data_array;
@@ -119,22 +125,24 @@ class alignas(VL_CACHE_LINE_BYTES) Vproc_tb___024root final : public VerilatedMo
         VlUnpacked<SData/*15:0*/, 2> proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_data_out_2_mux__DOT__A;
         VlUnpacked<SData/*15:0*/, 2> proc_tb__DOT__dut__DOT__exe_stage__DOT__alu_b_mux__DOT__A;
         VlUnpacked<SData/*15:0*/, 2> proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table_src_mux__DOT__A;
-        VlUnpacked<CData/*3:0*/, 2> proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT__register_ids;
-        VlUnpacked<SData/*15:0*/, 2> proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT__register_values;
+        VlUnpacked<CData/*3:0*/, 3> proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT__register_ids;
+        VlUnpacked<SData/*15:0*/, 3> proc_tb__DOT__dut__DOT__exe_stage__DOT__forwarding_table__DOT__register_values;
         VlUnpacked<SData/*15:0*/, 65536> proc_tb__DOT__dut__DOT__mem_stage__DOT__data_memory__DOT__memory;
-        VlUnpacked<CData/*0:0*/, 4> __Vm_traceActivity;
+        VlUnpacked<QData/*63:0*/, 1> __VstlTriggered;
+        VlUnpacked<QData/*63:0*/, 1> __VactTriggered;
+        VlUnpacked<QData/*63:0*/, 1> __VactTriggeredAcc;
+        VlUnpacked<QData/*63:0*/, 1> __VnbaTriggered;
+        VlUnpacked<CData/*0:0*/, 5> __Vm_traceActivity;
     };
     VlDelayScheduler __VdlySched;
-    VlTriggerScheduler __VtrigSched_h90bf90a6__0;
-    VlTriggerVec<1> __VstlTriggered;
-    VlTriggerVec<2> __VactTriggered;
-    VlTriggerVec<2> __VnbaTriggered;
+    VlTriggerScheduler __VtrigSched_he5f78cea__0;
 
     // INTERNAL VARIABLES
-    Vproc_tb__Syms* const vlSymsp;
+    Vproc_tb__Syms* vlSymsp;
+    const char* vlNamep;
 
     // CONSTRUCTORS
-    Vproc_tb___024root(Vproc_tb__Syms* symsp, const char* v__name);
+    Vproc_tb___024root(Vproc_tb__Syms* symsp, const char* namep);
     ~Vproc_tb___024root();
     VL_UNCOPYABLE(Vproc_tb___024root);
 

@@ -38,7 +38,7 @@ module proc_tb;
         '{address: 'd2, data: 16'h0312}, // ADD r3, r1, r2
         '{address: 'd3, data: 16'hE430}, // MOVE r4, r3
         '{address: 'd4, data: 16'h2542}, // SUB r5, r4, r2
-        '{address: 'd5, data: 16'hB510}, // STORE r5 -> [r1]
+        '{address: 'd5, data: 16'hB510}, // STORE r5 -> [r1] //TODO Connect store to forwarding table
         '{address: 'd6, data: 16'hA610}  // LOAD r6, [r1]
     };
 

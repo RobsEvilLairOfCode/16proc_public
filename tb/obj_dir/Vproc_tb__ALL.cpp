@@ -10,6 +10,6 @@
 #include "Vproc_tb___024unit__0__Slow.cpp"
 #include "Vproc_tb_proc_memory_inf__Slow.cpp"
 #include "Vproc_tb_proc_memory_inf__0__Slow.cpp"
-#include "Vproc_tb__Syms.cpp"
+#include "Vproc_tb__Syms__Slow.cpp"
 #include "Vproc_tb__Trace__0__Slow.cpp"
 #include "Vproc_tb__TraceDecls__0__Slow.cpp"

@@ -26,6 +26,7 @@ module proc_mem_stage(
 
     assign output_signals.wb_selector = exe_input_signals.wb_selector;
     assign output_signals.alu_output = exe_input_signals.alu_output;
+    assign output_signals.data_out_1_post_forward_table = exe_input_signals.data_out_1_post_forward_table;
     assign output_signals.rf_write_enable = exe_input_signals.rf_write_enable;
     assign output_signals.rf_write_select = exe_input_signals.rf_write_select;
     assign output_signals.rf_data_out_1 = exe_input_signals.rf_data_out_1;
@@ -56,9 +57,9 @@ module proc_mem_stage(
 
     proc_memory_inf_module memory_inf_module(
         .write_enable(exe_input_signals.data_cache_write_enable),
-        .write_address(exe_input_signals.rf_data_out_1),
-        .read_address(exe_input_signals.rf_data_out_1),
-        .data_in(exe_input_signals.rf_data_out_2),
+        .write_address(exe_input_signals.data_out_1_post_forward_table),
+        .read_address(exe_input_signals.data_out_1_post_forward_table),
+        .data_in(exe_input_signals.data_out_2_post_forward_table),
         .data_out(output_signals.mem_data_out),
         .mem_inf(internal_data_cache_inf)
     );

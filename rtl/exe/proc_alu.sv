@@ -36,7 +36,7 @@ module proc_alu #(
                 V = (A[WIDTH - 1] == B[WIDTH - 1]) && (Y[WIDTH - 1] != A[WIDTH - 1]);//Only applies for signed.  For unsigned, overflow occurs if Cout = 1
             end
             ALU_SUB: begin
-                operation_outcome = {1'b0,A} + ~({1'b0,B} + (WIDTH)'(1'b1)) + {{WIDTH{1'b0}},Cin}; //flips B and adds one. Subtracting is that same thing as adding the twos complement
+                operation_outcome = {1'b0,A} + ~{1'b0,B} + {{WIDTH{1'b0}},Cin}; //flips B and adds one. Subtracting is that same thing as adding the twos complement
                 Y = operation_outcome[WIDTH - 1 : 0];
                 Cout = operation_outcome[WIDTH];
                 Z = ~(|Y);// High if all bits of Y are zero

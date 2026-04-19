@@ -43,7 +43,7 @@ assign data_out_2_array = '{id_input_signals.rf_data_out_2,forward_table_registe
 
 assign alu_b_input_array = '{data_out_2_post_forward_table, {12'b0,id_input_signals.alu_immediate}};
 
-assign forwarding_table_input_array = '{output_signals.alu_output,  id_input_signals.rf_data_out_1};
+assign forwarding_table_input_array = '{output_signals.alu_output,  output_signals.data_out_1_post_forward_table};
 
 //propagation
 assign output_signals.rf_data_out_1 = id_input_signals.rf_data_out_1;
@@ -51,12 +51,22 @@ assign output_signals.rf_data_out_2 = id_input_signals.rf_data_out_2;
 assign output_signals.rf_write_select = id_input_signals.rf_write_select;
 assign output_signals.rf_write_enable = id_input_signals.rf_write_enable;
 
+assign output_signals.data_out_1_post_forward_table = data_out_1_post_forward_table;
+assign output_signals.data_out_2_post_forward_table = data_out_2_post_forward_table;
+
 assign output_signals.wb_selector = id_input_signals.wb_selector;
 assign output_signals.data_cache_write_enable = id_input_signals.data_cache_write_enable;
 assign output_signals.store_comparator_output = id_input_signals.store_comparator_output;
 
+/*
+TODO
+extend forwarding table to work with compare and move
+*/
 
 //forward table data_out_1
+//selects whether to use the forwarding table data.
+//Will use forwarding table data if it is available.
+//this mux is also used by move;
 proc_mux #(
     .WIDTH(WORD_WIDTH),
     .NUM_INPUTS(2)
@@ -67,6 +77,8 @@ proc_mux #(
 );
 
 //forward table data_out_2
+//selects whether to use the forwarding table data.
+//Will use forwarding table data if it is available.
 proc_mux #(
     .WIDTH(WORD_WIDTH),
     .NUM_INPUTS(2)
@@ -76,6 +88,9 @@ proc_mux #(
     .Y(data_out_2_post_forward_table)
 );
 
+//alu_b_mux
+//select whether to use register number or immediate value
+//this mux is after the forwarding table selection
 proc_mux #(
     .WIDTH(WORD_WIDTH),
     .NUM_INPUTS(2)
@@ -98,7 +113,7 @@ proc_mux #(
 proc_forwarding_table #(
     .WIDTH(WORD_WIDTH),
     .REG_ADDR_WIDTH(REGISTER_ADDR_WIDTH),
-    .TABLE_DEPTH(2)
+    .TABLE_DEPTH(3)
 ) forwarding_table(
     .clk(clk),
     .rst(rst),

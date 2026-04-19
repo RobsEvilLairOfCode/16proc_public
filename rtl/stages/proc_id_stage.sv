@@ -22,7 +22,7 @@ module proc_id_stage(
     logic [WORD_WIDTH - 1 :0] wb_data;
 
     //Goes into the WB mux
-    assign wb_data_array = '{mem_input_signals.alu_output,   mem_input_signals.mem_data_out,  mem_input_signals.rf_data_out_1,    (WORD_WIDTH)'(1'b0)};
+    assign wb_data_array = '{mem_input_signals.alu_output,   mem_input_signals.mem_data_out,  mem_input_signals.data_out_1_post_forward_table,    (WORD_WIDTH)'(1'b0)};
 
     assign output_signals.next_address = if_input_signals.next_address;
 

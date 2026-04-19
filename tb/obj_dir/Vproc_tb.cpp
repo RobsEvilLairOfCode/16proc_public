@@ -56,11 +56,11 @@ void Vproc_tb::eval_step() {
     vlSymsp->__Vm_activity = true;
     vlSymsp->__Vm_deleter.deleteAll();
     if (VL_UNLIKELY(!vlSymsp->__Vm_didInit)) {
-        vlSymsp->__Vm_didInit = true;
         VL_DEBUG_IF(VL_DBG_MSGF("+ Initial\n"););
         Vproc_tb___024root___eval_static(&(vlSymsp->TOP));
         Vproc_tb___024root___eval_initial(&(vlSymsp->TOP));
         Vproc_tb___024root___eval_settle(&(vlSymsp->TOP));
+        vlSymsp->__Vm_didInit = true;
     }
     VL_DEBUG_IF(VL_DBG_MSGF("+ Eval\n"););
     Vproc_tb___024root___eval(&(vlSymsp->TOP));
@@ -78,7 +78,7 @@ void Vproc_tb::eval_end_step() {
 
 //============================================================
 // Events and timing
-bool Vproc_tb::eventsPending() { return !vlSymsp->TOP.__VdlySched.empty(); }
+bool Vproc_tb::eventsPending() { return !vlSymsp->TOP.__VdlySched.empty() && !contextp()->gotFinish(); }
 
 uint64_t Vproc_tb::nextTimeSlot() { return vlSymsp->TOP.__VdlySched.nextTimeSlot(); }
 
@@ -128,7 +128,7 @@ VL_ATTR_COLD static void trace_init(void* voidSelf, VerilatedVcd* tracep, uint32
             "Turning on wave traces requires Verilated::traceEverOn(true) call before time 0.");
     }
     vlSymsp->__Vm_baseCode = code;
-    tracep->pushPrefix(std::string{vlSymsp->name()}, VerilatedTracePrefixType::SCOPE_MODULE);
+    tracep->pushPrefix(vlSymsp->name(), VerilatedTracePrefixType::SCOPE_MODULE);
     Vproc_tb___024root__trace_decl_types(tracep);
     Vproc_tb___024root__trace_init_top(vlSelf, tracep);
     tracep->popPrefix();
@@ -144,6 +144,6 @@ VL_ATTR_COLD void Vproc_tb::traceBaseModel(VerilatedTraceBaseC* tfp, int levels,
             " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
     }
     stfp->spTrace()->addModel(this);
-    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP));
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP), name(), false, 284);
     Vproc_tb___024root__trace_register(&(vlSymsp->TOP), stfp->spTrace());
 }

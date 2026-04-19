@@ -9,7 +9,7 @@ VL_ATTR_COLD void Vproc_tb_proc_memory_inf___ctor_var_reset(Vproc_tb_proc_memory
     Vproc_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    const uint64_t __VscopeHash = VL_MURMUR64_HASH(vlSelf->name());
+    const uint64_t __VscopeHash = VL_MURMUR64_HASH(vlSelf->vlNamep);
     vlSelf->write_enable = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 3448544431963303041ull);
     vlSelf->write_address = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 12560268353756672264ull);
     vlSelf->read_address = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 10725272497334548543ull);

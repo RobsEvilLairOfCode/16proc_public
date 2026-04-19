@@ -55,7 +55,7 @@ module proc_forwarding_table #(
 
             if((register_ids[i] == search_register_id_2) && !register_value_valid_2) begin
                 register_value_valid_2 = 1'b1;
-                register_value_1 = register_values[i];
+                register_value_2 = register_values[i];
             end
         end
     end

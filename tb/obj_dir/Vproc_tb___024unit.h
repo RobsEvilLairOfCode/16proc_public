@@ -11,15 +11,18 @@
 
 class Vproc_tb__Syms;
 
-class alignas(VL_CACHE_LINE_BYTES) Vproc_tb___024unit final : public VerilatedModule {
+class alignas(VL_CACHE_LINE_BYTES) Vproc_tb___024unit final {
   public:
 
     // INTERNAL VARIABLES
-    Vproc_tb__Syms* const vlSymsp;
+    Vproc_tb__Syms* vlSymsp;
+    const char* vlNamep;
 
     // CONSTRUCTORS
-    Vproc_tb___024unit(Vproc_tb__Syms* symsp, const char* v__name);
+    Vproc_tb___024unit();
     ~Vproc_tb___024unit();
+    void ctor(Vproc_tb__Syms* symsp, const char* namep);
+    void dtor();
     VL_UNCOPYABLE(Vproc_tb___024unit);
 
     // INTERNAL METHODS

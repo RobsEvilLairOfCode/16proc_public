@@ -14,5 +14,5 @@ Vproc_tb__ALL.o: Vproc_tb__ALL.cpp Vproc_tb.cpp Vproc_tb__pch.h \
  Vproc_tb__Trace__0.cpp Vproc_tb___024root__Slow.cpp \
  Vproc_tb___024root__0__Slow.cpp Vproc_tb___024unit__Slow.cpp \
  Vproc_tb___024unit__0__Slow.cpp Vproc_tb_proc_memory_inf__Slow.cpp \
- Vproc_tb_proc_memory_inf__0__Slow.cpp Vproc_tb__Syms.cpp \
+ Vproc_tb_proc_memory_inf__0__Slow.cpp Vproc_tb__Syms__Slow.cpp \
  Vproc_tb__Trace__0__Slow.cpp Vproc_tb__TraceDecls__0__Slow.cpp

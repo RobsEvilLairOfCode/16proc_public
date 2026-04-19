@@ -11,7 +11,7 @@
 
 class Vproc_tb__Syms;
 
-class alignas(VL_CACHE_LINE_BYTES) Vproc_tb_proc_memory_inf final : public VerilatedModule {
+class alignas(VL_CACHE_LINE_BYTES) Vproc_tb_proc_memory_inf final {
   public:
 
     // DESIGN SPECIFIC STATE
@@ -22,11 +22,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vproc_tb_proc_memory_inf final : public Veril
     SData/*15:0*/ data_out;
 
     // INTERNAL VARIABLES
-    Vproc_tb__Syms* const vlSymsp;
+    Vproc_tb__Syms* vlSymsp;
+    const char* vlNamep;
 
     // CONSTRUCTORS
-    Vproc_tb_proc_memory_inf(Vproc_tb__Syms* symsp, const char* v__name);
+    Vproc_tb_proc_memory_inf();
     ~Vproc_tb_proc_memory_inf();
+    void ctor(Vproc_tb__Syms* symsp, const char* namep);
+    void dtor();
     VL_UNCOPYABLE(Vproc_tb_proc_memory_inf);
 
     // INTERNAL METHODS

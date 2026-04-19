@@ -17,5 +17,5 @@ void Vproc_tb_proc_memory_inf___act_sequent__TOP__proc_tb__DOT__data_cache_inf__
 std::string VL_TO_STRING(const Vproc_tb_proc_memory_inf* obj) {
     VL_DEBUG_IF(VL_DBG_MSGF("+              Vproc_tb_proc_memory_inf::VL_TO_STRING\n"); );
     // Body
-    return (obj ? obj->name() : "null");
+    return (obj ? obj->vlNamep : "null");
 }

@@ -5,7 +5,6 @@
 // unless using verilator public meta comments.
 // Suggest use Vproc_tb.h instead.
 
-
 #ifndef VERILATED_VPROC_TB__PCH_H_
 #define VERILATED_VPROC_TB__PCH_H_  // guard
 

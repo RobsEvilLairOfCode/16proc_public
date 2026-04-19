@@ -6,11 +6,11 @@
 
 void Vproc_tb___024root___ctor_var_reset(Vproc_tb___024root* vlSelf);
 
-Vproc_tb___024root::Vproc_tb___024root(Vproc_tb__Syms* symsp, const char* v__name)
-    : VerilatedModule{v__name}
-    , __VdlySched{*symsp->_vm_contextp__}
-    , vlSymsp{symsp}
+Vproc_tb___024root::Vproc_tb___024root(Vproc_tb__Syms* symsp, const char* namep)
+    : __VdlySched{*symsp->_vm_contextp__}
  {
+    vlSymsp = symsp;
+    vlNamep = strdup(namep);
     // Reset structure values
     Vproc_tb___024root___ctor_var_reset(this);
 }
@@ -20,4 +20,5 @@ void Vproc_tb___024root::__Vconfigure(bool first) {
 }
 
 Vproc_tb___024root::~Vproc_tb___024root() {
+    VL_DO_DANGLING(std::free(const_cast<char*>(vlNamep)), vlNamep);
 }

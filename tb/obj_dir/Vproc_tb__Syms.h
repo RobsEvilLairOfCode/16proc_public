@@ -44,7 +44,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vproc_tb__Syms final : public VerilatedSyms {
     ~Vproc_tb__Syms();
 
     // METHODS
-    const char* name() { return TOP.name(); }
+    const char* name() const { return TOP.vlNamep; }
     void _traceDump();
     void _traceDumpOpen();
     void _traceDumpClose();

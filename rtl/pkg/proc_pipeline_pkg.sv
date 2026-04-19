@@ -55,6 +55,9 @@ package proc_pipeline_pkg;
         logic rf_write_enable;
         logic [REGISTER_ADDR_WIDTH - 1:0] rf_write_select;
 
+        logic [WORD_WIDTH -1 :0] data_out_1_post_forward_table;
+        logic [WORD_WIDTH -1 :0] data_out_2_post_forward_table;
+
         //memory ws/rs
         logic [WORD_WIDTH - 1:0] rf_data_out_1;
 
@@ -67,6 +70,8 @@ package proc_pipeline_pkg;
 
         //For R/I Type
         logic [WORD_WIDTH - 1 : 0] alu_output;
+
+        logic [WORD_WIDTH -1 :0] data_out_1_post_forward_table;
 
         //For Load
         logic [MEMORY_WORD_WIDTH - 1:0] mem_data_out;

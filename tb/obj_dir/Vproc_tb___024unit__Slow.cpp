@@ -6,10 +6,12 @@
 
 void Vproc_tb___024unit___ctor_var_reset(Vproc_tb___024unit* vlSelf);
 
-Vproc_tb___024unit::Vproc_tb___024unit(Vproc_tb__Syms* symsp, const char* v__name)
-    : VerilatedModule{v__name}
-    , vlSymsp{symsp}
- {
+Vproc_tb___024unit::Vproc_tb___024unit() = default;
+Vproc_tb___024unit::~Vproc_tb___024unit() = default;
+
+void Vproc_tb___024unit::ctor(Vproc_tb__Syms* symsp, const char* namep) {
+    vlSymsp = symsp;
+    vlNamep = strdup(Verilated::catName(vlSymsp->name(), namep));
     // Reset structure values
     Vproc_tb___024unit___ctor_var_reset(this);
 }
@@ -18,5 +20,6 @@ void Vproc_tb___024unit::__Vconfigure(bool first) {
     (void)first;  // Prevent unused variable warning
 }
 
-Vproc_tb___024unit::~Vproc_tb___024unit() {
+void Vproc_tb___024unit::dtor() {
+    VL_DO_DANGLING(std::free(const_cast<char*>(vlNamep)), vlNamep);
 }

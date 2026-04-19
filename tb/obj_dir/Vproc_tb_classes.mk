@@ -44,7 +44,7 @@ VM_SUPPORT_FAST += \
 
 # Generated support classes, non-fast-path, compile with low/medium optimization
 VM_SUPPORT_SLOW += \
-  Vproc_tb__Syms \
+  Vproc_tb__Syms__Slow \
   Vproc_tb__Trace__0__Slow \
   Vproc_tb__TraceDecls__0__Slow \
 
