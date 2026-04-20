@@ -24,7 +24,7 @@ proc_tb.sv
 ../rtl/inf/proc_memory_inf_module.sv
 ../rtl/inf/proc_memory_inf_mux.sv
 ../rtl/mem/proc_memory.sv
-../rtl/mem/proc_comparator_register.sv
+../rtl/exe/proc_comparator_register.sv
 ../rtl/stages/proc_id_stage.sv
 ../rtl/stages/proc_exe_stage.sv
 ../rtl/stages/proc_if_stage.sv

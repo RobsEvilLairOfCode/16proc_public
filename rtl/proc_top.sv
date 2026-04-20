@@ -95,7 +95,6 @@ proc_exe_stage exe_stage(
     .id_input_signals(id_signals_q),
     .mem_input_signals(mem_signals_q),
     .output_signals(exe_signals_d),
-    .compare_register_output(compare_register_output),
     .do_branch(pc_override_enable),
     .branch_address(pc_override_address)
 );
@@ -121,8 +120,7 @@ proc_mem_stage mem_stage(
     .bubble(exe_bubble),
     .exe_input_signals(exe_signals_q),
     .top_module_data_cache_inf(data_cache_inf),
-    .output_signals(mem_signals_d),
-    .comparator_register_output(compare_register_output)
+    .output_signals(mem_signals_d)
 );
 
 proc_pipeline_register #(

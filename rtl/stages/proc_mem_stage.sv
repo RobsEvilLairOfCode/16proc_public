@@ -16,10 +16,7 @@ module proc_mem_stage(
 
     proc_memory_inf.receiver top_module_data_cache_inf,
 
-    output proc_mem_signals output_signals,
-
-    //connects to branch unit in exe phase
-    output logic comparator_register_output
+    output proc_mem_signals output_signals
 );
     proc_memory_inf internal_data_cache_inf();
     proc_memory_inf data_cache_inf();
@@ -44,15 +41,6 @@ module proc_mem_stage(
     ) data_memory (
         .clk(clk),
         .mem_inf(data_cache_inf)
-    );
-
-    proc_comparator_register comparator_register(
-        .clk(clk),
-        .rst(rst),
-        .stall(stall|service_mode|bubble),
-        .compare_result_in(exe_input_signals.comparator_output),
-        .write_enable(exe_input_signals.store_comparator_output),
-        .compare_result_out(comparator_register_output)
     );
 
     proc_memory_inf_module memory_inf_module(

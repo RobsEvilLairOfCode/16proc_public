@@ -36,7 +36,7 @@ module proc_tb;
         logic [8*40-1:0] name;
     } memory_check_t;
 
-    localparam int unsigned PROGRAM_LENGTH = 24;
+    localparam int unsigned PROGRAM_LENGTH = 22;
     localparam int unsigned INIT_INSTRUCTION_DEPTH = 64;
     localparam int unsigned NUM_CHECKS = 4;
 
@@ -245,17 +245,15 @@ module proc_tb;
         program_instructions[10] = '{address: 'd10, data: encode_i(PROC_ADDI, R9,  R0, 4'd9)};    // r9 = 9
         program_instructions[11] = '{address: 'd11, data: encode_i(PROC_ADDI, R8,  R0, 4'd1)};    // r8 = 1
         program_instructions[12] = '{address: 'd12, data: encode_c(COMP_EQ,   R7,  R7)};          // compare true
-        program_instructions[13] = '{address: 'd13, data: encode_bubble()};                       // settle compare reg
-        program_instructions[14] = '{address: 'd14, data: encode_b(1'b0, 4'd2, 7'd0)};              // taken branch
-        program_instructions[15] = '{address: 'd15, data: encode_i(PROC_ADDI, R8,  R0, 4'd9)};    // skipped if taken
-        program_instructions[16] = '{address: 'd16, data: encode_s(PROC_STOR, R8,  R9)};          // [9] = 1
-        program_instructions[17] = '{address: 'd17, data: encode_i(PROC_ADDI, R10, R0, 4'd10)};   // r10 = 10
-        program_instructions[18] = '{address: 'd18, data: encode_i(PROC_ADDI, R11, R0, 4'd2)};    // r11 = 2
-        program_instructions[19] = '{address: 'd19, data: encode_c(COMP_LT,   R1,  R2)};          // false compare
-        program_instructions[20] = '{address: 'd20, data: encode_bubble()};                       // settle compare reg
-        program_instructions[21] = '{address: 'd21, data: encode_b(1'b0, R0, 7'd2)};              // not taken
-        program_instructions[22] = '{address: 'd22, data: encode_i(PROC_ADDI, R11, R0, 4'd7)};    // executed
-        program_instructions[23] = '{address: 'd23, data: encode_s(PROC_STOR, R11, R10)};         // [10] = 7
+        program_instructions[13] = '{address: 'd13, data: encode_b(1'b0, 4'd2, 7'd0)};              // taken branch
+        program_instructions[14] = '{address: 'd14, data: encode_i(PROC_ADDI, R8,  R0, 4'd9)};    // skipped if taken
+        program_instructions[15] = '{address: 'd15, data: encode_s(PROC_STOR, R8,  R9)};          // [9] = 1
+        program_instructions[16] = '{address: 'd16, data: encode_i(PROC_ADDI, R10, R0, 4'd10)};   // r10 = 10
+        program_instructions[17] = '{address: 'd17, data: encode_i(PROC_ADDI, R11, R0, 4'd2)};    // r11 = 2
+        program_instructions[18] = '{address: 'd18, data: encode_c(COMP_LT,   R1,  R2)};          // false compare
+        program_instructions[19] = '{address: 'd19, data: encode_b(1'b0, R0, 7'd2)};              // not taken
+        program_instructions[20] = '{address: 'd20, data: encode_i(PROC_ADDI, R11, R0, 4'd7)};    // executed
+        program_instructions[21] = '{address: 'd21, data: encode_s(PROC_STOR, R11, R10)};         // [10] = 7
     endtask
 
     task automatic load_program();

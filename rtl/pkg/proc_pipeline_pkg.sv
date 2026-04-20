@@ -45,11 +45,7 @@ package proc_pipeline_pkg;
         logic [1:0] wb_selector;
         logic data_cache_write_enable;
 
-        logic store_comparator_output;
-        
         logic [WORD_WIDTH - 1 : 0] alu_output;
-
-        logic comparator_output;
 
         //from register file
         logic rf_write_enable;
