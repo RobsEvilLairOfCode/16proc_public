@@ -3,6 +3,8 @@ module proc_pipeline_register #(
 )(
     input logic clk,
     input logic rst,
+
+    input logic write_enable,
     
     //signal from branch module 
     input logic branch_bubble,
@@ -20,8 +22,12 @@ assign bubble_propagate_out = branch_bubble | bubble_propagate_in;
 always_ff @(posedge clk) begin
     if(rst) begin
         data_out <= (WIDTH)'(1'b0);
-    end else begin
-        data_out <= data_in;
+    end else if(write_enable) begin
+        if(bubble_propagate_out) begin
+            data_out <= (WIDTH)'(1'b1);
+        end else begin
+            data_out <= data_in;
+        end
     end
 end
 

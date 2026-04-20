@@ -20,6 +20,7 @@ proc_tb.sv
 ../rtl/proc_top.sv
 ../rtl/id/proc_instruction_decoder.sv
 ../rtl/id/proc_controller.sv
+../rtl/id/proc_load_table.sv
 ../rtl/inf/proc_memory_inf_module.sv
 ../rtl/inf/proc_memory_inf_mux.sv
 ../rtl/mem/proc_memory.sv

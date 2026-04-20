@@ -14,6 +14,7 @@ module proc_instruction_decoder (
     output logic is_b_type,
     output logic is_m_type,
     output logic bubble,
+    output logic writes_to_zero_register,
 
     output logic rf_write_enable,
     output logic [REGISTER_ADDR_WIDTH - 1:0] rf_write_select,
@@ -43,6 +44,7 @@ module proc_instruction_decoder (
         is_b_type = 1'b0;
         is_m_type = 1'b0;
         bubble = 1'b0;
+        writes_to_zero_register = 1'b0;
 
         rf_write_enable = 1'b0;
         rf_write_select = (REGISTER_ADDR_WIDTH)'(1'b0);
@@ -67,6 +69,7 @@ module proc_instruction_decoder (
                 rf_write_select = instruction.r_type.RDEST;
                 rf_read_select_1 = instruction.r_type.RS1;
                 rf_read_select_2 = instruction.r_type.RS2;
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
 
                 alu_opcode = ALU_ADD;
             end
@@ -76,9 +79,12 @@ module proc_instruction_decoder (
                 rf_write_enable = 1'b1;
                 rf_write_select = instruction.i_type.RDEST;
                 rf_read_select_1 = instruction.i_type.RS1;
-        
+                
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
+
                 alu_opcode = ALU_ADD;
                 alu_immediate = instruction.i_type.IMM;
+                
             end
             PROC_SUB: begin
                 is_r_type = 1'b1;
@@ -87,6 +93,8 @@ module proc_instruction_decoder (
                 rf_write_select = instruction.r_type.RDEST;
                 rf_read_select_1 = instruction.r_type.RS1;
                 rf_read_select_2 = instruction.r_type.RS2;
+                
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
 
                 alu_opcode = ALU_SUB;
             end
@@ -96,6 +104,8 @@ module proc_instruction_decoder (
                 rf_write_enable = 1'b1;
                 rf_write_select = instruction.r_type.RDEST;
                 rf_read_select_1 = instruction.r_type.RS1;
+
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
 
                 alu_opcode = ALU_SUB;
                 alu_immediate = instruction.i_type.IMM;
@@ -108,6 +118,8 @@ module proc_instruction_decoder (
                 rf_read_select_1 = instruction.r_type.RS1;
                 rf_read_select_2 = instruction.r_type.RS2;
 
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
+
                 alu_opcode = ALU_AND;
             end
             PROC_OR: begin
@@ -117,6 +129,8 @@ module proc_instruction_decoder (
                 rf_write_select = instruction.r_type.RDEST;
                 rf_read_select_1 = instruction.r_type.RS1;
                 rf_read_select_2 = instruction.r_type.RS2;
+
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
 
                 alu_opcode = ALU_OR;
             end
@@ -128,6 +142,8 @@ module proc_instruction_decoder (
                 rf_read_select_1 = instruction.r_type.RS1;
                 rf_read_select_2 = instruction.r_type.RS2;
 
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
+
                 alu_opcode = ALU_XOR;
             end
             PROC_NOT: begin
@@ -138,6 +154,8 @@ module proc_instruction_decoder (
                 rf_read_select_1 = instruction.r_type.RS1;
                 rf_read_select_2 = instruction.r_type.RS2;
 
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
+
                 alu_opcode = ALU_NOT;
             end
             PROC_LOAD: begin
@@ -145,7 +163,9 @@ module proc_instruction_decoder (
 
                 rf_write_enable = 1'b1;
                 rf_write_select = instruction.l_type.RDEST;
-                rf_read_select_1 = instruction.l_type.RADDR;//register that contains the address
+                rf_read_select_2 = instruction.l_type.RADDR;//register that contains the address
+            
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
             end
             PROC_STOR: begin
                 is_s_type = 1'b1;
@@ -179,6 +199,8 @@ module proc_instruction_decoder (
                 rf_write_enable = 1'b1;
                 rf_write_select = instruction.m_type.RDEST;
                 rf_read_select_1 = instruction.m_type.RSRC;
+            
+                writes_to_zero_register = instruction.r_type.RDEST == (REGISTER_ADDR_WIDTH)'(1'b0);
             end
             PROC_BUBBLE:begin
                 bubble = 1'b1;

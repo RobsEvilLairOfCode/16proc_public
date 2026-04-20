@@ -57,9 +57,9 @@ module proc_mem_stage(
 
     proc_memory_inf_module memory_inf_module(
         .write_enable(exe_input_signals.data_cache_write_enable),
-        .write_address(exe_input_signals.data_out_1_post_forward_table),
-        .read_address(exe_input_signals.data_out_1_post_forward_table),
-        .data_in(exe_input_signals.data_out_2_post_forward_table),
+        .write_address(exe_input_signals.data_out_2_post_forward_table),
+        .read_address(exe_input_signals.data_out_2_post_forward_table),
+        .data_in(exe_input_signals.data_out_1_post_forward_table),
         .data_out(output_signals.mem_data_out),
         .mem_inf(internal_data_cache_inf)
     );

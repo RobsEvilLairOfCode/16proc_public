@@ -29,14 +29,12 @@ VL_ATTR_COLD void Vproc_tb___024root___eval_static__TOP(Vproc_tb___024root* vlSe
     Vproc_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    vlSelfRef.proc_tb__DOT__program_instructions[0U] = 0x00001105U;
-    vlSelfRef.proc_tb__DOT__program_instructions[1U] = 0x00011203U;
-    vlSelfRef.proc_tb__DOT__program_instructions[2U] = 0x00020312U;
-    vlSelfRef.proc_tb__DOT__program_instructions[3U] = 0x0003e430U;
-    vlSelfRef.proc_tb__DOT__program_instructions[4U] = 0x00042542U;
-    vlSelfRef.proc_tb__DOT__program_instructions[5U] = 0x0005b510U;
-    vlSelfRef.proc_tb__DOT__program_instructions[6U] = 0x0006a610U;
     const uint64_t __VscopeHash = VL_MURMUR64_HASH(vlSelf->vlNamep);
+    for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
+        VL_SCOPED_RAND_RESET_W(368, vlSelf->proc_tb__DOT__unnamedblk4__DOT__checks[__Vi0], __VscopeHash, 15533906445543958671ull);
+    }
+    vlSelf->proc_tb__DOT__unnamedblk4__DOT__all_checks_passed = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11089095975293083831ull);
+    vlSelf->proc_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__unnamedblk6__DOT__check_passed = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14551300742790187458ull);
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 14452801630658876069ull);
     vlSelf->proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__unnamedblk1__DOT__operation_outcome = VL_SCOPED_RAND_RESET_I(17, __VscopeHash, 199246487165881724ull);
 }
@@ -129,7 +127,7 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
                                       (0x0000000fU 
                                        & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__mem_stage_pipeline_register__data_out[0U] 
                                           >> 0x00000010U))))));
-    vlSelfRef.proc_tb__DOT__dut__DOT__if_stage__DOT____Vcellinp__program_counter__stall 
+    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellinp__register_file__stall 
         = ((IData)(vlSelfRef.proc_tb__DOT__dut__DOT__stall) 
            | (IData)(vlSelfRef.proc_tb__DOT__service_mode));
     vlSymsp->TOP__proc_tb__DOT__dut__DOT__if_stage__DOT__instruction_cache_inf.data_out 
@@ -141,9 +139,10 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
         = vlSelfRef.proc_tb__DOT__dut__DOT__mem_stage__DOT__data_memory__DOT__memory
         [(0x0000ffffU & ((IData)(vlSelfRef.proc_tb__DOT__service_mode)
                           ? (IData)(vlSymsp->TOP__proc_tb__DOT__data_cache_inf.read_address)
-                          : ((vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__exe_stage_pipeline_register__data_out[1U] 
-                              << 0x00000010U) | (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__exe_stage_pipeline_register__data_out[1U] 
-                                                 >> 0x00000010U))))];
+                          : vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__exe_stage_pipeline_register__data_out[1U]))];
+    vlSelfRef.proc_tb__DOT__dut__DOT__if_stage__DOT__program_counter__DOT__override_enable 
+        = ((vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__id_stage_pipeline_register__data_out[2U] 
+            >> 0x00000016U) & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__compare_register_output));
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__wb_data_array[0U] 
         = (0x0000ffffU & ((vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__mem_stage_pipeline_register__data_out[2U] 
                            << 0x0000000bU) | (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__mem_stage_pipeline_register__data_out[1U] 
@@ -198,7 +197,8 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__is_c_type = 0U;
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__is_b_type = 0U;
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__is_m_type = 0U;
-    vlSelfRef.proc_tb__DOT__dut__DOT__id_create_bubble = 0U;
+    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_bubble = 0U;
+    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register = 0U;
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_write_enable = 0U;
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_write_select = 0U;
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1 = 0U;
@@ -213,7 +213,7 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
         if ((4U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
             if ((2U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
                 if ((1U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
-                    vlSelfRef.proc_tb__DOT__dut__DOT__id_create_bubble = 1U;
+                    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_bubble = 1U;
                     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_write_enable = 0U;
                 } else {
                     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__is_m_type = 1U;
@@ -224,6 +224,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
                     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1 
                         = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                           >> 0x00000014U));
+                    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                        = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                                 >> 0x00000018U)));
                 }
             } else if ((1U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
                 vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__is_b_type = 1U;
@@ -269,12 +272,15 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
                 vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_write_select 
                     = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                       >> 0x00000018U));
-                vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1 
+                vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2 
                     = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                       >> 0x00000014U));
+                vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                    = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                             >> 0x00000018U)));
             }
         } else {
-            vlSelfRef.proc_tb__DOT__dut__DOT__id_create_bubble = 1U;
+            vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_bubble = 1U;
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_write_enable = 0U;
         }
     } else if ((4U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
@@ -291,6 +297,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
                 vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2 
                     = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                       >> 0x00000010U));
+                vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                    = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                             >> 0x00000018U)));
                 vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 5U;
             } else {
                 vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__is_r_type = 1U;
@@ -304,6 +313,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
                 vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2 
                     = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                       >> 0x00000010U));
+                vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                    = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                             >> 0x00000018U)));
                 vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 4U;
             }
         } else if ((1U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
@@ -318,6 +330,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2 
                 = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                   >> 0x00000010U));
+            vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                         >> 0x00000018U)));
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 3U;
         } else {
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__is_r_type = 1U;
@@ -331,6 +346,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2 
                 = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                   >> 0x00000010U));
+            vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                         >> 0x00000018U)));
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 2U;
         }
     } else if ((2U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
@@ -343,6 +361,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1 
                 = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                   >> 0x00000014U));
+            vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                         >> 0x00000018U)));
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 1U;
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_immediate 
                 = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
@@ -359,6 +380,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2 
                 = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                                   >> 0x00000010U));
+            vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+                = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                         >> 0x00000018U)));
             vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 1U;
         }
     } else if ((1U & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_decoder__DOT__unnamedblk1__DOT__opcode))) {
@@ -370,6 +394,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
         vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1 
             = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                               >> 0x00000014U));
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+            = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                     >> 0x00000018U)));
         vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 0U;
         vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_immediate 
             = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
@@ -386,6 +413,9 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
         vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2 
             = (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
                               >> 0x00000010U));
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register 
+            = (0U == (0x0000000fU & (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out 
+                                     >> 0x00000018U)));
         vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__alu_opcode = 0U;
     }
     vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_register_value_valid_1 = 0U;
@@ -478,6 +508,38 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
         = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array_data_out[14U];
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array__DOT__data_out[15U] 
         = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array_data_out[15U];
+    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_1_loading = 0U;
+    if ((vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__register_ids[0U] 
+         == (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1))) {
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_1_loading 
+            = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__is_loading[0U];
+    }
+    if ((vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__register_ids[1U] 
+         == (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1))) {
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_1_loading 
+            = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__is_loading[1U];
+    }
+    if ((vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__register_ids[2U] 
+         == (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_1))) {
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_1_loading 
+            = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__is_loading[2U];
+    }
+    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_2_loading = 0U;
+    if ((vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__register_ids[0U] 
+         == (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2))) {
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_2_loading 
+            = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__is_loading[0U];
+    }
+    if ((vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__register_ids[1U] 
+         == (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2))) {
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_2_loading 
+            = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__is_loading[1U];
+    }
+    if ((vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__register_ids[2U] 
+         == (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_read_select_2))) {
+        vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_2_loading 
+            = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__is_loading[2U];
+    }
     vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT__data_out_1_array[0U] 
         = (0x0000ffffU & ((vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__id_stage_pipeline_register__data_out[1U] 
                            << 0x0000000eU) | (vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__id_stage_pipeline_register__data_out[0U] 
@@ -529,6 +591,8 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
         = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__data_in;
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array_data_in[15U] 
         = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__data_in;
+    vlSelfRef.proc_tb__DOT__dut__DOT__stall_pc = ((IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_1_loading) 
+                                                  | (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_2_loading));
     vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT____Vcellinp__forward_table_data_out_1_mux__A[0U] 
         = vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT__data_out_1_array[0U];
     vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT____Vcellinp__forward_table_data_out_1_mux__A[1U] 
@@ -575,13 +639,16 @@ VL_ATTR_COLD void Vproc_tb___024root___stl_sequent__TOP__0(Vproc_tb___024root* v
         = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array_data_in[14U];
     vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array__DOT__data_in[15U] 
         = vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array_data_in[15U];
+    vlSelfRef.proc_tb__DOT__dut__DOT__id_stage_pipeline_register__DOT__bubble_propagate_out 
+        = ((IData)(vlSelfRef.proc_tb__DOT__dut__DOT__if_stage__DOT__program_counter__DOT__override_enable) 
+           | ((IData)(vlSelfRef.proc_tb__DOT__dut__DOT__stall_pc) 
+              | (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_bubble)));
     vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_data_out_1_mux__DOT__A[0U] 
         = vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT____Vcellinp__forward_table_data_out_1_mux__A[0U];
     vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT__forward_table_data_out_1_mux__DOT__A[1U] 
         = vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT____Vcellinp__forward_table_data_out_1_mux__A[1U];
     vlSelfRef.proc_tb__DOT__dut__DOT__if_stage__DOT__program_counter__DOT__pc_register_input 
-        = (0x0000ffffU & (((vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__id_stage_pipeline_register__data_out[2U] 
-                            >> 0x00000016U) & (IData)(vlSelfRef.proc_tb__DOT__dut__DOT__compare_register_output))
+        = (0x0000ffffU & ((IData)(vlSelfRef.proc_tb__DOT__dut__DOT__if_stage__DOT__program_counter__DOT__override_enable)
                            ? ((0x00000400U & vlSelfRef.proc_tb__DOT__dut__DOT____Vcellout__id_stage_pipeline_register__data_out[2U])
                                ? ((IData)(vlSelfRef.proc_tb__DOT__dut__DOT__exe_stage__DOT__comparator__DOT__A) 
                                   + (0x0000007fU & 
@@ -857,17 +924,18 @@ VL_ATTR_COLD void Vproc_tb___024root___ctor_var_reset(Vproc_tb___024root* vlSelf
     vlSelf->proc_tb__DOT__clk = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10545873024383887021ull);
     vlSelf->proc_tb__DOT__rst = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16964101271662511402ull);
     vlSelf->proc_tb__DOT__service_mode = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13301510242700529114ull);
-    vlSelf->proc_tb__DOT__stored_value = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 3617909294795621695ull);
-    vlSelf->proc_tb__DOT__dut__DOT__branch_create_bubble = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13175774663695402240ull);
-    vlSelf->proc_tb__DOT__dut__DOT__id_create_bubble = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15412300306494289642ull);
+    for (int __Vi0 = 0; __Vi0 < 24; ++__Vi0) {
+        vlSelf->proc_tb__DOT__program_instructions[__Vi0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 758411052700203326ull);
+    }
     vlSelf->proc_tb__DOT__dut__DOT__stall = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10169447850692668964ull);
+    vlSelf->proc_tb__DOT__dut__DOT__stall_pc = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1801903058810412440ull);
     vlSelf->proc_tb__DOT__dut__DOT__compare_register_output = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 2679008263408279616ull);
     vlSelf->proc_tb__DOT__dut__DOT____Vcellout__if_stage_pipeline_register__data_out = 0;
     VL_ZERO_RESET_W(91, vlSelf->proc_tb__DOT__dut__DOT____Vcellout__id_stage_pipeline_register__data_out);
     VL_ZERO_RESET_W(90, vlSelf->proc_tb__DOT__dut__DOT____Vcellout__exe_stage_pipeline_register__data_out);
     VL_ZERO_RESET_W(71, vlSelf->proc_tb__DOT__dut__DOT____Vcellout__mem_stage_pipeline_register__data_out);
     vlSelf->proc_tb__DOT__dut__DOT__if_stage__DOT____Vcellout__program_counter__next_address = 0;
-    vlSelf->proc_tb__DOT__dut__DOT__if_stage__DOT____Vcellinp__program_counter__stall = 0;
+    vlSelf->proc_tb__DOT__dut__DOT__if_stage__DOT__program_counter__DOT__override_enable = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13222171169939316875ull);
     vlSelf->proc_tb__DOT__dut__DOT__if_stage__DOT__program_counter__DOT__pc_register_input = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 6712788713461158767ull);
     for (int __Vi0 = 0; __Vi0 < 65536; ++__Vi0) {
         vlSelf->proc_tb__DOT__dut__DOT__if_stage__DOT__instruction_cache__DOT__memory[__Vi0] = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 13607550563769602600ull);
@@ -879,9 +947,13 @@ VL_ATTR_COLD void Vproc_tb___024root___ctor_var_reset(Vproc_tb___024root* vlSelf
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__is_c_type = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14304553552566477918ull);
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__is_b_type = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 3560625022605946973ull);
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__is_m_type = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15164519430151761905ull);
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__writes_to_zero_register = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10973369396287184824ull);
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__wb_data_array[__Vi0] = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 4560725458222549306ull);
     }
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_1_loading = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10276157278566022551ull);
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__src_register_2_loading = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1275750895756195761ull);
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__instruction_bubble = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16389592028268346233ull);
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__branch_offset = 0;
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__branch_register_id = 0;
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__branch_source_select = 0;
@@ -894,6 +966,15 @@ VL_ATTR_COLD void Vproc_tb___024root___ctor_var_reset(Vproc_tb___024root* vlSelf
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellout__instruction_decoder__rf_write_enable = 0;
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellinp__wb_mux__A[__Vi0] = 0;
+    }
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT____Vcellinp__register_file__stall = 0;
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT____Vlvbound_hf81c420f__0 = 0;
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT____Vlvbound_ha82e6aaa__0 = 0;
+    for (int __Vi0 = 0; __Vi0 < 3; ++__Vi0) {
+        vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__register_ids[__Vi0] = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 7006666344148719829ull);
+    }
+    for (int __Vi0 = 0; __Vi0 < 3; ++__Vi0) {
+        vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__load_table__DOT__is_loading[__Vi0] = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16755520186483835386ull);
     }
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__wb_mux__DOT__A[__Vi0] = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 14934726386121352725ull);
@@ -928,6 +1009,7 @@ VL_ATTR_COLD void Vproc_tb___024root___ctor_var_reset(Vproc_tb___024root* vlSelf
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array__DOT____Vcellout__genblk1__BRA__13__KET____DOT__register__data_out = 0;
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array__DOT____Vcellout__genblk1__BRA__14__KET____DOT__register__data_out = 0;
     vlSelf->proc_tb__DOT__dut__DOT__id_stage__DOT__register_file__DOT__register_array__DOT____Vcellout__genblk1__BRA__15__KET____DOT__register__data_out = 0;
+    vlSelf->proc_tb__DOT__dut__DOT__id_stage_pipeline_register__DOT__bubble_propagate_out = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 18193445291316564305ull);
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->proc_tb__DOT__dut__DOT__exe_stage__DOT__data_out_1_array[__Vi0] = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 17310287600039526058ull);
     }
@@ -984,7 +1066,6 @@ VL_ATTR_COLD void Vproc_tb___024root___ctor_var_reset(Vproc_tb___024root* vlSelf
     vlSelf->proc_tb__DOT__dut__DOT__exe_stage__DOT__alu__DOT__V = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10816000950569446659ull);
     vlSelf->proc_tb__DOT__dut__DOT__exe_stage__DOT__comparator__DOT__A = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 18164349141132172309ull);
     vlSelf->proc_tb__DOT__dut__DOT__exe_stage__DOT__comparator__DOT__B = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 12416892849284172308ull);
-    vlSelf->proc_tb__DOT__dut__DOT__exe_stage__DOT__comparator__DOT__comp_result = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 6216864175863510167ull);
     VL_SCOPED_RAND_RESET_W(90, vlSelf->proc_tb__DOT__dut__DOT__exe_stage_pipeline_register__DOT__data_in, __VscopeHash, 4172693331618964809ull);
     for (int __Vi0 = 0; __Vi0 < 65536; ++__Vi0) {
         vlSelf->proc_tb__DOT__dut__DOT__mem_stage__DOT__data_memory__DOT__memory[__Vi0] = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 8139494636409976168ull);

@@ -8,6 +8,7 @@ module proc_controller(
     input logic is_c_type,
     input logic is_b_type,
     input logic is_m_type,
+    input logic writes_to_zero_register,
 
     output logic [1:0] wb_selector, //goes into the mux that connects to the registker file write data
 
@@ -45,7 +46,7 @@ module proc_controller(
 
     assign store_comparator_output = is_c_type;
 
-    assign forwarding_table_write_enable = is_r_type | is_i_type | is_m_type;
+    assign forwarding_table_write_enable = (is_r_type | is_i_type | is_m_type) & !writes_to_zero_register;
 
     assign forwarding_table_source = is_m_type; 
     

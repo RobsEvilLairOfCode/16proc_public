@@ -22,9 +22,15 @@ module proc_branch_unit #(
     output logic create_bubble
 );
 
+    logic [WIDTH - 1:0] reg_src_addr, pc_src_addr;
+
+    assign reg_src_addr = (WIDTH)'(register_address) + $signed((WIDTH)'(offset));
+    assign pc_src_addr = pc_address + $signed((WIDTH)'({offset,register_id}));
+
+
     assign do_branch = compare_register_output & branch_instr;
 
-    assign branch_address = (source_sel) ? (register_address + (WIDTH)'(offset)) : (pc_address + (WIDTH)'({offset,register_id}));
+    assign branch_address = (source_sel) ? reg_src_addr : pc_src_addr;
 
     assign create_bubble = do_branch;
 endmodule;

@@ -10,8 +10,6 @@ module proc_comparator #(
     output logic Y //if the comparison was true
 );
 
-logic comp_result;
-
 always_comb begin
     case (opcode)
             COMP_LT: Y = (A < B);

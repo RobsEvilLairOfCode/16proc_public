@@ -4,6 +4,7 @@
 #include "Vproc_tb___024root__0.cpp"
 #include "Vproc_tb_proc_memory_inf__0.cpp"
 #include "Vproc_tb__Trace__0.cpp"
+#include "Vproc_tb__ConstPool__0__Slow.cpp"
 #include "Vproc_tb___024root__Slow.cpp"
 #include "Vproc_tb___024root__0__Slow.cpp"
 #include "Vproc_tb___024unit__Slow.cpp"

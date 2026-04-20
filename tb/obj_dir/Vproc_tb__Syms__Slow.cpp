@@ -11,7 +11,7 @@ Vproc_tb__Syms::Vproc_tb__Syms(VerilatedContext* contextp, const char* namep, Vp
     , TOP{this, namep}
 {
     // Check resources
-    Verilated::stackCheck(412);
+    Verilated::stackCheck(783);
     // Setup sub module instances
     TOP__proc_tb__DOT__data_cache_inf.ctor(this, "proc_tb.data_cache_inf");
     TOP__proc_tb__DOT__dut__DOT__if_stage__DOT__instruction_cache_inf.ctor(this, "proc_tb.dut.if_stage.instruction_cache_inf");

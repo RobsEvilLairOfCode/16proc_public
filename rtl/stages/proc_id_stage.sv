@@ -14,18 +14,29 @@ module proc_id_stage(
     input proc_mem_signals mem_input_signals,
 
     output proc_id_signals output_signals,
-    output logic bubble
+    output logic bubble,
+
+    output logic stall_pc
 );
 //internal signals
-    logic is_r_type, is_i_type,is_l_type, is_s_type, is_c_type, is_b_type, is_m_type;
+    logic is_r_type, is_i_type,is_l_type, is_s_type, is_c_type, is_b_type, is_m_type,  writes_to_zero_register;
     logic [WORD_WIDTH - 1 :0] wb_data_array [4];
     logic [WORD_WIDTH - 1 :0] wb_data;
+
+      logic src_register_1_loading, src_register_2_loading;
+
+   logic instruction_bubble, load_hazard_bubble;
 
     //Goes into the WB mux
     assign wb_data_array = '{mem_input_signals.alu_output,   mem_input_signals.mem_data_out,  mem_input_signals.data_out_1_post_forward_table,    (WORD_WIDTH)'(1'b0)};
 
     assign output_signals.next_address = if_input_signals.next_address;
 
+   assign load_hazard_bubble = src_register_1_loading | src_register_2_loading;
+
+   assign bubble = load_hazard_bubble | instruction_bubble;
+
+   assign stall_pc = load_hazard_bubble;
 //modules
 
  proc_instruction_decoder instruction_decoder(
@@ -37,7 +48,8 @@ module proc_id_stage(
     .is_c_type(is_c_type),
     .is_b_type(is_b_type),
     .is_m_type(is_m_type),
-    .bubble(bubble),
+    .writes_to_zero_register(writes_to_zero_register),
+    .bubble(instruction_bubble),
     .rf_write_enable(output_signals.rf_write_enable),
     .rf_write_select(output_signals.rf_write_select),
     .rf_read_select_1(output_signals.rf_read_select_1),
@@ -50,6 +62,21 @@ module proc_id_stage(
     .branch_offset(output_signals.branch_offset)
  );
 
+ proc_load_table #(
+   .REG_ADDR_WIDTH(REGISTER_ADDR_WIDTH),
+   .TABLE_DEPTH(3)
+ ) load_table(
+   .clk(clk),
+   .rst(rst),
+   .write_enable(1'b1),
+   .input_register_id(output_signals.rf_write_select),
+   .input_is_loading(is_l_type & !writes_to_zero_register),
+   .search_register_id_1(output_signals.rf_read_select_1),
+   .search_register_id_2(output_signals.rf_read_select_2),
+   .register_is_loading_1(src_register_1_loading),
+   .register_is_loading_2(src_register_2_loading)
+ );
+
  proc_controller controller(
     .is_r_type(is_r_type),
     .is_i_type(is_i_type),
@@ -58,6 +85,7 @@ module proc_id_stage(
     .is_c_type(is_c_type),
     .is_b_type(is_b_type),
     .is_m_type(is_m_type),
+    .writes_to_zero_register(writes_to_zero_register),
     .wb_selector(output_signals.wb_selector),
     .alu_b_selector(output_signals.alu_b_selector),
     .data_cache_write_enable(output_signals.data_cache_write_enable),

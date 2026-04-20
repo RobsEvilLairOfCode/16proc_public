@@ -58,11 +58,6 @@ assign output_signals.wb_selector = id_input_signals.wb_selector;
 assign output_signals.data_cache_write_enable = id_input_signals.data_cache_write_enable;
 assign output_signals.store_comparator_output = id_input_signals.store_comparator_output;
 
-/*
-TODO
-extend forwarding table to work with compare and move
-*/
-
 //forward table data_out_1
 //selects whether to use the forwarding table data.
 //Will use forwarding table data if it is available.
