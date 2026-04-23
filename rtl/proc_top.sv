@@ -37,6 +37,7 @@ proc_exe_signals exe_signals_d, exe_signals_q;
 proc_mem_signals mem_signals_d, mem_signals_q;
 
 assign branch_create_bubble = pc_override_enable;
+assign stall = 1'b0;
 proc_if_stage if_stage(
     .clk(clk),
     .rst(rst),

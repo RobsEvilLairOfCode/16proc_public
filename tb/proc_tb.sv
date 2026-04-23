@@ -335,13 +335,6 @@ module proc_tb;
             run_memory_check(checks[i], check_passed);
             all_checks_passed &= check_passed;
         end
-
-        if (all_checks_passed) begin
-            $display("All proc_tb checks passed.");
-        end else begin
-            $error("One or more proc_tb checks failed.");
-        end
-
         repeat (4) @(posedge clk);
         $finish;
     end

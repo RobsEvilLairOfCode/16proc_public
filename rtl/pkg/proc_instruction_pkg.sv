@@ -1,7 +1,9 @@
-import proc_opcode_pkg::OPCODE_WIDTH;
-import proc_opcode_pkg::COMP_OPCODE_WIDTH;
+
 
 package proc_instruction_pkg;
+	import proc_opcode_pkg::OPCODE_WIDTH;
+	import proc_opcode_pkg::COMP_OPCODE_WIDTH;
+
     parameter int unsigned WORD_WIDTH = 16;
     parameter int unsigned INSTRUCTION_WIDTH = 16;
     parameter int unsigned NUM_REGISTERS = 16;

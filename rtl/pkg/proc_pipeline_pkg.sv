@@ -1,7 +1,10 @@
-import proc_instruction_pkg::*;
-import proc_opcode_pkg::*;
+
 
 package proc_pipeline_pkg;
+
+	import proc_instruction_pkg::*;
+	import proc_opcode_pkg::*;
+
     typedef struct packed{
         proc_instruction instruction;
 
